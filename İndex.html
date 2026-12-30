@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enes | Fenerbahçe Sayacı & Mini Oyunlar</title>
+  <meta name="description" content="Enes'in kişisel web sitesi: Fenerbahçe şampiyonluk hasreti sayacı, penaltı atma oyunu ve oyun/karakter emoji tahmin oyunu." />
+  <meta name="keywords" content="Enes, Fenerbahçe sayaç, penaltı oyunu, emoji tahmin oyunu, mini oyunlar" />
+  <style>
+    :root {
+      --navy: #0a1b3d;
+      --navy-light: #132c5e;
+      --yellow: #ffd100;
+      --yellow-dark: #d9b100;
+      --white: #f5f7ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--navy);
+      color: var(--yellow);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px 25px;
+      border-bottom: 3px solid var(--yellow);
+      background: linear-gradient(180deg, #06122a 0%, var(--navy) 100%);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--white);
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    nav a {
+      color: var(--navy);
+      background: var(--yellow);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    nav a:hover {
+      background: var(--yellow-dark);
+      transform: translateY(-2px);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .card {
+      background-color: var(--navy-light);
+      border: 2px solid var(--yellow);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed rgba(255, 209, 0, 0.4);
+      padding-bottom: 8px;
+    }
+
+    /* SAYAÇ */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .counter-box {
+      background: var(--navy);
+      border: 2px solid var(--yellow);
+      border-radius: 12px;
+      padding: 15px 10px;
+      text-align: center;
+    }
+
+    .counter-box span {
+      display: block;
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--yellow);
+    }
+
+    .counter-box small {
+      color: var(--white);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      background: var(--yellow);
+      color: var(--navy);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--yellow-dark);
+      transform: scale(1.03);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 209, 0, 0.15);
+    }
+
+    .about-text {
+      color: var(--white);
+      font-size: 1.05rem;
+    }
+
+    .about-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      background: var(--navy);
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    /* PENALTI OYUNU */
+    .pitch {
+      position: relative;
+      background: linear-gradient(180deg, #1b5e20 0%, #2e7d32 100%);
+      border: 3px solid var(--white);
+      border-radius: 12px;
+      height: 280px;
+      overflow: hidden;
+      margin: 15px 0;
+      user-select: none;
+    }
+
+    .goal {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 110px;
+      border: 5px solid var(--white);
+      border-bottom: none;
+      background: repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.15) 0 1px,
+          transparent 1px 22px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.15) 0 1px,
+          transparent 1px 22px
+        );
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .target-zone {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 209, 0, 0.85);
+      font-weight: bold;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+
+    .target-zone:hover {
+      background: rgba(255, 209, 0, 0.25);
+    }
+
+    .keeper {
+      position: absolute;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.8rem;
+      transition: left 0.35s ease;
+      pointer-events: none;
+    }
+
+    .ball {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.2rem;
+      transition: all 0.4s ease;
+      pointer-events: none;
+    }
+
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--white);
+      font-weight: bold;
+    }
+
+    .msg {
+      min-height: 26px;
+      margin-top: 8px;
+      font-weight: bold;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    /* EMOJİ TAHMİN */
+    .emoji-display {
+      font-size: 3.6rem;
+      text-align: center;
+      background: var(--navy);
+      border: 2px solid var(--yellow);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 14px 0;
+      letter-spacing: 6px;
+    }
+
+    .emoji-type {
+      text-align: center;
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .emoji-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .emoji-controls input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--yellow);
+      background: var(--navy);
+      color: var(--white);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--white);
+      opacity: 0.75;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💛💙 Enes'in Web Sitesi</h1>
+    <p>Fenerbahçe şampiyonluk sayacı, hakkımda ve mini oyunlar</p>
+    <nav>
+      <a href="#sayac">Şampiyonluk Sayacı</a>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#penalti">Penaltı Oyunu</a>
+      <a href="#emoji">Emoji Tahmin</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SAYAÇ BÖLÜMÜ -->
+    <section id="sayac" class="card">
+      <h2>⏳ Fenerbahçe Şampiyonluk Hasreti Sayacı</h2>
+      <p style="color: var(--white);">
+        Son şampiyonluktan bu yana geçen süre sayılıyor. Fenerbahçe şampiyon olduğu gün aşağıdaki butona basıp sayacı sıfırlayabiliriz!
+      </p>
+      <div class="counter-grid">
+        <div class="counter-box"><span id="days">0</span><small>Gün</small></div>
+        <div class="counter-box"><span id="hours">0</span><small>Saat</small></div>
+        <div class="counter-box"><span id="minutes">0</span><small>Dakika</small></div>
+        <div class="counter-box"><span id="seconds">0</span><small>Saniye</small></div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button class="btn" onclick="champWon()">🏆 Şampiyon Olduk! Sıfırla</button>
+        <button class="btn btn-outline" onclick="restoreCounter()">2014'e Geri Dön</button>
+        <span id="counterStatus" style="color:var(--white); font-size:0.9rem;"></span>
+      </div>
+    </section>
+
+    <!-- HAKKIMDA BÖLÜMÜ -->
+    <section id="hakkimda" class="card">
+      <h2>🙋‍♂️ Hakkımda</h2>
+      <div class="about-badges">
+        <span class="badge">İsim: Enes</span>
+        <span class="badge">Yaş: 15</span>
+        <span class="badge">10. Sınıf</span>
+        <span class="badge">💛💙 Fenerbahçeli</span>
+      </div>
+      <p class="about-text">
+        Benim adım Enes. Fenerbahçeliyim; yıllardır, hatta doğduğumdan beri şampiyonluk görme umuduyla yaşıyorum. Görür müyüm, bu gidişle pek de imkanlı değil gibi ama umut fakirin ekmeği. 15 yaşındayım, 10. sınıfa gidiyorum. En büyük hayalim ölmeden önce bir Fenerbahçe şampiyonluğu görmek!
+      </p>
+    </section>
+
+    <!-- PENALTI OYUNU -->
+    <section id="penalti" class="card">
+      <h2>⚽ Penaltı Atma Oyunu</h2>
+      <div class="scoreboard">
+        <div>Gol: <span id="goals">0</span> | Kurtarılan: <span id="saves">0</span></div>
+        <button class="btn btn-outline" onclick="resetPenalty()">Skoru Sıfırla</button>
+      </div>
+      <div class="pitch">
+        <div class="goal">
+          <div class="target-zone" onclick="shoot('sol')">SOLA VUR</div>
+          <div class="target-zone" onclick="shoot('orta')">ORTAYA VUR</div>
+          <div class="target-zone" onclick="shoot('sag')">SAĞA VUR</div>
+        </div>
+        <div class="keeper" id="keeper">🧤</div>
+        <div class="ball" id="ball">⚽</div>
+      </div>
+      <div class="msg" id="penaltyMsg">Kaleye tıklayarak şutunu çek!</div>
+    </section>
+
+    <!-- EMOJİ TAHMİN OYUNU -->
+    <section id="emoji" class="card">
+      <h2>🎮 Emojilerden Oyun / Karakter Tahmin Etme</h2>
+      <div class="scoreboard">
+        <div>Puan: <span id="emojiScore">0</span></div>
+        <button class="btn btn-outline" onclick="nextEmoji()">Sonraki Soru ➡️</button>
+      </div>
+      <div class="emoji-display" id="emojiDisplay">🧱⛏️🟩</div>
+      <div class="emoji-type" id="emojiType">Kategori: Oyun</div>
+      <div class="emoji-controls">
+        <input type="text" id="emojiInput" placeholder="Tahminini buraya yaz..." onkeydown="if(event.key==='Enter') checkEmoji()" />
+        <button class="btn" onclick="checkEmoji()">Tahmin Et</button>
+        <button class="btn btn-outline" onclick="showHint()">İpucu</button>
+      </div>
+      <div class="msg" id="emojiMsg"></div>
+    </section>
+  </main>
+
+  <footer>
+    Enes tarafından yapıldı • Lacivert & Sarı 💛💙
+  </footer>
+
+  <script>
+    // --- 1. SAYAÇ ---
+    const DEFAULT_START = new Date('2014-04-27T21:00:00+03:00').getTime();
+    let startTime = Number(localStorage.getItem('fb_counter_start')) || DEFAULT_START;
+
+    function updateCounter() {
+      const now = Date.now();
+      let diff = Math.max(0, now - startTime);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff %= 1000 * 60 * 60 * 24;
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff %= 1000 * 60 * 60;
+      const minutes = Math.floor(diff / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    function champWon() {
+      startTime = Date.now();
+      localStorage.setItem('fb_counter_start', String(startTime));
+      document.getElementById('counterStatus').textContent = '🎉 Şampiyonluk kutlu olsun! Sayaç sıfırlandı.';
+      updateCounter();
+    }
+
+    function restoreCounter() {
+      startTime = DEFAULT_START;
+      localStorage.removeItem('fb_counter_start');
+      document.getElementById('counterStatus').textContent = 'Sayaç tekrar 27 Nisan 2014 tarihine ayarlandı.';
+      updateCounter();
+    }
+
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // --- 2. PENALTI OYUNU ---
+    let goals = 0;
+    let saves = 0;
+    let shooting = false;
+
+    const positions = {
+      sol: '22%',
+      orta: '50%',
+      sag: '78%'
+    };
+
+    function shoot(dir) {
+      if (shooting) return;
+      shooting = true;
+
+      const dirs = ['sol', 'orta', 'sag'];
+      const keeperDir = dirs[Math.floor(Math.random() * dirs.length)];
+      const ball = document.getElementById('ball');
+      const keeper = document.getElementById('keeper');
+      const msg = document.getElementById('penaltyMsg');
+
+      keeper.style.left = positions[keeperDir];
+      ball.style.left = positions[dir];
+      ball.style.bottom = '175px';
+      ball.style.transform = 'translateX(-50%) scale(0.75)';
+
+      setTimeout(() => {
+        if (dir === keeperDir) {
+          saves++;
+          document.getElementById('saves').textContent = saves;
+          msg.textContent = '❌ Kaleci kurtardı!';
+          msg.style.color = '#ff8a80';
+        } else {
+          goals++;
+          document.getElementById('goals').textContent = goals;
+          msg.textContent = '⚽ GOOOOOL! Harika vuruş!';
+          msg.style.color = '#ffd100';
+        }
+
+        setTimeout(() => {
+          ball.style.left = '50%';
+          ball.style.bottom = '24px';
+          ball.style.transform = 'translateX(-50%) scale(1)';
+          keeper.style.left = '50%';
+          shooting = false;
+        }, 700);
+      }, 420);
+    }
+
+    function resetPenalty() {
+      goals = 0;
+      saves = 0;
+      document.getElementById('goals').textContent = 0;
+      document.getElementById('saves').textContent = 0;
+      document.getElementById('penaltyMsg').textContent = 'Skor sıfırlandı. Kaleye tıkla ve vur!';
+      document.getElementById('penaltyMsg').style.color = '#ffd100';
+    }
+
+    // --- 3. EMOJİ TAHMİN OYUNU ---
+    const emojiQuestions = [
+      { emojis: '🧱⛏️🟩', type: 'Oyun', answers: ['minecraft'], hint: 'Bloklardan oluşan dünyanın en popüler hayatta kalma oyunu.' },
+      { emojis: '🚗💨💰', type: 'Oyun', answers: ['gta', 'gta 5', 'gta v', 'grand theft auto'], hint: 'Açık dünya araba ve görev oyunu.' },
+      { emojis: '👨‍🔧🍄⭐', type: 'Oyun Karakteri', answers: ['mario', 'super mario'], hint: 'Kırmızı şapkalı ünlü tesisatçı.' },
+      { emojis: '🦔💨🔵', type: 'Oyun Karakteri', answers: ['sonic'], hint: 'Çok hızlı koşan mavi kirpi.' },
+      { emojis: '⚡🐭🟡', type: 'Oyun Karakteri', answers: ['pikachu'], hint: 'Elektrik atan sarı Pokémon.' },
+      { emojis: '💣🎯🕵️', type: 'Oyun', answers: ['valorant', 'cs', 'cs2', 'csgo', 'counter strike'], hint: 'Bomba kurup çözdüğün taktiksel FPS oyunu.' },
+      { emojis: '⚽🏟️🎮', type: 'Oyun', answers: ['fifa', 'fc', 'fc 24', 'fc 25', 'fc 26', 'pes', 'efootball'], hint: 'En bilinen futbol oyunu.' },
+      { emojis: '🪂🏝️🔫', type: 'Oyun', answers: ['fortnite', 'pubg'], hint: 'Adadan paraşütle atlayıp son kalan olmaya çalıştığın oyun.' },
+      { emojis: '🪓🧔❄️', type: 'Oyun Karakteri', answers: ['kratos'], hint: 'God of War serisinin baş karakteri.' },
+      { emojis: '👻🟡🍒', type: 'Oyun', answers: ['pacman', 'pac-man'], hint: 'Sarı karakterin hayaletlerden kaçıp nokta yediği klasik oyun.' }
+    ];
+
+    let currentIdx = 0;
+    let emojiScore = 0;
+
+    function loadEmoji() {
+      const q = emojiQuestions[currentIdx];
+      document.getElementById('emojiDisplay').textContent = q.emojis;
+      document.getElementById('emojiType').textContent = 'Kategori: ' + q.type;
+      document.getElementById('emojiInput').value = '';
+      document.getElementById('emojiMsg').textContent = '';
+    }
+
+    function checkEmoji() {
+      const guess = document.getElementById('emojiInput').value.trim().toLowerCase();
+      const q = emojiQuestions[currentIdx];
+      const msg = document.getElementById('emojiMsg');
+
+      if (!guess) return;
+
+      if (q.answers.some(a => guess.includes(a))) {
+        emojiScore += 10;
+        document.getElementById('emojiScore').textContent = emojiScore;
+        msg.textContent = '✅ Doğru bildin! +10 puan';
+        msg.style.color = '#ffd100';
+      } else {
+        msg.textContent = '❌ Olmadı, tekrar dene ya da ipucuna bak!';
+        msg.style.color = '#ff8a80';
+      }
+    }
+
+    function showHint() {
+      const q = emojiQuestions[currentIdx];
+      const msg = document.getElementById('emojiMsg');
+      msg.textContent = '💡 İpucu: ' + q.hint;
+      msg.style.color = '#f5f7ff';
+    }
+
+    function nextEmoji() {
+      currentIdx = (currentIdx + 1) % emojiQuestions.length;
+      loadEmoji();
+    }
+
+    loadEmoji();
+  </script>
+</body>
+</html>
